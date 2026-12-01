@@ -1,0 +1,20 @@
+# Site is the repo root: index.html, privacy.html, images/, fonts/, js/.
+[build]
+  publish = "."
+
+# Old versions are kept in the repo for reference but never served.
+[[redirects]]
+  from = "/archive/*"
+  to = "/404"
+  status = 404
+  force = true
+
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"
+
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
