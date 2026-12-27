@@ -1,7 +1,7 @@
 # Rebuilds the section pages from index.html, then publishes only the site files.
 # The folder set here replaces the old "Sinay Real Estate V10" one in the Netlify dashboard.
 [build]
-  command = "python3 tools/build_pages.py && rm -rf dist && mkdir dist && cp -r *.html *.png *.svg assets images fonts js clients new-construction experiences about properties areas the-sinay-way contact dist/ && python3 tools/finish.py"
+  command = "python3 tools/build_pages.py && rm -rf dist && mkdir dist && cp -r *.html *.png *.svg assets images video fonts js clients new-construction experiences about properties areas the-sinay-way contact dist/ && python3 tools/finish.py"
   publish = "dist"
 
 # Old versions are kept in the repo for reference but never served.
@@ -20,3 +20,8 @@
   for = "/fonts/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000"

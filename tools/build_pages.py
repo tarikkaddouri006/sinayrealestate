@@ -55,30 +55,36 @@ def ledger(src):
     ROLE = {'S': 'Represented seller', 'B': 'Represented buyer', 'SB': 'Represented both sides', '': ''}
     DOT = {'Listed': 'sold lst', 'For rent': 'sold lst', 'Pending': 'sold pnd', 'Contingent': 'sold pnd', 'Sold': 'sold'}
     MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
-    groups = {}
+    out = []
     for st, date, addr, town, bd, ba, sf, price, role, by in rows:
         d = date.split('/')
-        when = '' if not date else MON[int(d[0]) - 1] + (f' {d[1]}' if len(d) == 3 else '')
-        f = [f'{bd} bed'] if bd else []
-        if ba:
-            full, half = map(int, ba.split('.')); f.append(f'{full}{" 1/2" if half == 1 else ""} bath' if half < 2 else f'{full} bath, {half} half')
-        if sf: f.append(f'{int(sf):,} sq ft')
+        when = '' if not date else MON[int(d[0]) - 1] + (f' {d[1]}, {d[2]}' if len(d) == 3 else f' {d[1]}')
+        key = '99999999' if not date else f'{d[-1]}{int(d[0]):02}' + (f'{int(d[1]):02}' if len(d) == 3 else '15')
+        full, half = map(int, ba.split('.')) if ba else (0, 0)
+        baths = '' if not ba else f'{full}' + ('.5' if half == 1 else f' + {half} half' if half else '')
         name = f'<a href="#home-{homes[addr]}">{escape(addr)}</a>' if addr in homes else escape(addr)
         note = f'Listed by {by}, Howard Hanna' if by else ROLE[role]
-        tags = 'sold' if st == 'Sold' else 'now'
-        tags += ''.join({'S': ' s', 'B': ' b'}[c] for c in role)
-        groups.setdefault(d[-1] if date else 'Available and pending', []).append(
-            f'<li data-t="{tags}"><span class="ld-d">{when}</span><span class="ld-a"><b class="serif">{name}</b><span>{town}</span></span>'
-            f'<span class="ld-f">{", ".join(f)}</span><span class="ld-r">{note}</span>'
-            f'<span class="ld-p"><b>${int(price):,}{" a month" if st == "For rent" else ""}</b><span class="{DOT[st]}"><i></i>{st}</span></span></li>')
-    n = lambda t: sum(t in re.search('data-t="([^"]*)', x)[1].split() for g in groups.values() for x in g)
-    fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "" else "false"}">{lab}<i>{c}</i></button>' for k, lab, c in
-                 (('', 'All', len(rows)), ('now', 'Current', n('now')), ('sold', 'Sold', n('sold')), ('s', 'For sellers', n('s')), ('b', 'For buyers', n('b'))))
-    return ('<section id="all" class="ledger" aria-labelledby="all-h"><div class="head"><div><p class="lab rv">Every listing</p>'
-            '<h2 id="all-h" class="serif rv">Current and sold.</h2></div>'
-            f'<div class="ld-fs" role="group" aria-label="Show">{fb}</div></div>'
-            + ''.join(f'<div class="ld-g"><h3 class="lab">{g}</h3><ul>{"".join(x)}</ul></div>' for g, x in groups.items())
-            + '<p class="ld-src">Closed sales since January 2025 and current listings, from Howard Hanna and Zillow as of December 27, 2026. Prices and status can change.</p></section>')
+        tags = ('sold' if st == 'Sold' else 'now') + ''.join({'S': ' s', 'B': ' b'}[c] for c in role)
+        size = ', '.join(x for x in (f'{bd} bed' if bd else '', f'{baths} bath' if ba else '', f'{int(sf):,} sq ft' if sf else '') if x)
+        words = escape(f'{addr} {town} {st} {note} {when}'.lower(), True)
+        out.append(
+            f'<tr data-t="{tags}" data-q="{words}" data-a="{escape(re.sub("^Lot ", "", addr), True)}" data-w="{town}" data-b="{bd}" data-h="{full + half / 2 if ba else ""}" data-f="{sf}" data-d="{key}" data-p="{price}" data-s="{st}">'
+            f'<td>{name}<small>{town}{", " + size if size else ""}</small></td><td class="c2">{town}</td><td class="r c3">{bd}</td><td class="r c3">{baths}</td>'
+            f'<td class="r c3">{f"{int(sf):,}" if sf else ""}</td><td class="c4">{note}</td><td class="c2">{when}</td>'
+            f'<td class="r dp">${int(price):,}{" /mo" if st == "For rent" else ""}<small>{when or st}</small></td><td class="c2"><span class="{DOT[st]}"><i></i>{st}</span></td></tr>')
+    fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "" else "false"}">{lab}</button>' for k, lab in
+                 (('', 'All'), ('now', 'Current'), ('sold', 'Sold'), ('s', 'For sellers'), ('b', 'For buyers')))
+    th = ''.join(f'<th scope="col" class="{c}"><button type="button" data-col="{k}" data-n="{n}">{lab}</button></th>' for lab, k, n, c in
+                 (('Address', 'a', 0, ''), ('Town', 'w', 0, 'c2'), ('Beds', 'b', 1, 'r c3'), ('Baths', 'h', 1, 'r c3'), ('Sq ft', 'f', 1, 'r c3'),
+                  ('Nick\u2019s side', '', 0, 'c4'), ('Closed', 'd', 1, 'c2'), ('Price', 'p', 1, 'r'), ('Status', 's', 0, 'c2')) if k)
+    th = th.replace('<th scope="col" class="c2"><button type="button" data-col="d"', '<th scope="col" class="c4 pl">Nick\u2019s side</th><th scope="col" class="c2"><button type="button" data-col="d"')
+    return ('<section id="all" class="db" aria-labelledby="all-h"><div class="head"><div><p class="lab rv">Every listing</p>'
+            '<h2 id="all-h" class="serif rv">Current and sold.</h2></div></div>'
+            f'<div class="db-bar"><div class="db-fs" role="group" aria-label="Show">{fb}</div>'
+            '<input class="db-q" type="search" placeholder="Search address or town" aria-label="Search address or town"></div>'
+            f'<div class="db-box" tabindex="0" role="region" aria-label="Listings, scrollable"><table><thead><tr>{th}</tr></thead><tbody>{"".join(out)}</tbody></table>'
+            '<p class="db-none" hidden>No homes match that search.</p></div>'
+            f'<div class="db-ft"><span class="db-n" role="status">{len(rows)} homes</span><span>Closed sales since January 2025 and current listings, from Howard Hanna and Zillow as of December 27, 2026.</span></div></section>')
 
 def build():
     src = (ROOT / 'index.html').read_text(encoding='utf8')
