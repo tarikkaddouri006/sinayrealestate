@@ -835,3 +835,33 @@ textarea{font:inherit;color:inherit}
 @media (min-width:861px){.ab-off:has(.ao-fpo) .ao-ph{align-self:stretch;aspect-ratio:auto;min-height:100%}}
 @media (max-width:860px){.ab-off:has(.ao-fpo) .ao-ph{order:-1}}
 .hr-say{max-width:none!important;white-space:nowrap}
+
+/* full list of listings */
+.p-all{position:relative;z-index:3;display:flex;justify-content:center;padding:clamp(20px,2.4vw,36px) var(--pad)}
+.ledger{padding-bottom:clamp(56px,6vw,100px);scroll-margin-top:64px}
+.ld-fs{display:flex;flex-wrap:wrap;gap:8px}
+.ld-fs button{display:inline-flex;gap:8px;align-items:center;height:40px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--ink);font:500 14px/1 inherit;font-family:inherit;cursor:pointer;transition:background .3s,color .3s}
+.ld-fs i{font-style:normal;color:var(--grey);font-size:12px}
+.ld-fs button:hover{border-color:var(--ink)}
+.ld-fs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.ld-fs button[aria-pressed="true"] i{color:rgba(247,247,244,.66)}
+.ld-g{padding:clamp(20px,2.4vw,36px) var(--pad) 0}
+.ld-g[hidden],.ld-g li[hidden]{display:none}
+.ld-g ul{list-style:none;border-top:1px solid var(--ink);margin-top:14px}
+.ld-g li{display:grid;grid-template-columns:72px minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) minmax(130px,auto);gap:20px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--line)}
+.ld-d,.ld-f,.ld-r,.ld-a>span{color:var(--grey);font-size:14px}
+.ld-a b{display:block;font-weight:400;font-size:21px;line-height:1.2}
+.ld-a a{border-bottom:1px solid var(--ink)}
+.ld-a a:hover{color:var(--orange);border-color:var(--orange)}
+.ld-p{display:flex;flex-direction:column;align-items:flex-end;gap:4px;text-align:right}
+.ld-p b{font-weight:500;font-size:16px;font-variant-numeric:tabular-nums}
+.ld-src{padding:24px var(--pad) 0;color:var(--grey);font-size:13px;max-width:80ch}
+@media (max-width:860px){
+.ld-g li{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.ld-a{grid-column:1;grid-row:1}
+.ld-p{grid-column:2;grid-row:1}
+.ld-f{grid-column:1/-1;grid-row:2}
+.ld-r{grid-column:1;grid-row:3;font-size:13px}
+.ld-d{grid-column:2;grid-row:3;text-align:right;font-size:13px}
+}
+@media (min-width:861px){.ld-d:empty{display:none}.ld-g li:has(.ld-d:empty){grid-template-columns:minmax(0,4fr) minmax(0,3fr) minmax(0,3fr) minmax(130px,auto)}}

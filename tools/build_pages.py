@@ -20,7 +20,7 @@ PAGES = {
     'about': (['about'], 'About Nick Sinay | Howard Hanna, Skaneateles',
         'Born and raised in Marcellus, drafted by the Toronto Blue Jays, licensed since 2018. Meet Nick Sinay, Howard Hanna agent in Skaneateles, NY.'),
     'properties': (['properties'], 'Properties | Homes Listed and Sold by Nick Sinay',
-        'Homes listed and sold by Nick Sinay across Syracuse, Marcellus, Camillus, Liverpool, Baldwinsville, Clay and Fayetteville, New York.'),
+        'Every current listing and closed sale since 2025 from Nick Sinay, Howard Hanna, across Skaneateles, Syracuse, Marcellus, Camillus and Central New York.'),
     'areas': (['life', 'areas'], 'Areas | Nick Sinay, Central New York Real Estate',
         'Central New York, town by town, with Nick Sinay: Skaneateles, Marcellus, Syracuse, Camillus and the towns around the lakes.'),
     'the-sinay-way': (['way'], 'Subscribe to The Sinay Way | Nick Sinay Real Estate',
@@ -48,6 +48,38 @@ def by_id(s, id_):
     m = re.search(rf'<(?:section|div|header)\b[^>]*\bid="{re.escape(id_)}"', s)
     return element(s, m.start()) if m else None
 
+def ledger(src):
+    """The full list on the Properties page, from tools/listings.txt."""
+    rows = [l.split('|') for l in (ROOT / 'tools/listings.txt').read_text(encoding='utf8').splitlines() if l and l[0] != '#']
+    homes = {a: i for i, a in re.findall(r'id="home-([\w-]+)" role="dialog" aria-modal="true" aria-label="([^,"]+),', src)}
+    ROLE = {'S': 'Represented seller', 'B': 'Represented buyer', 'SB': 'Represented both sides', '': ''}
+    DOT = {'Listed': 'sold lst', 'For rent': 'sold lst', 'Pending': 'sold pnd', 'Contingent': 'sold pnd', 'Sold': 'sold'}
+    MON = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
+    groups = {}
+    for st, date, addr, town, bd, ba, sf, price, role, by in rows:
+        d = date.split('/')
+        when = '' if not date else MON[int(d[0]) - 1] + (f' {d[1]}' if len(d) == 3 else '')
+        f = [f'{bd} bed'] if bd else []
+        if ba:
+            full, half = map(int, ba.split('.')); f.append(f'{full}{" 1/2" if half == 1 else ""} bath' if half < 2 else f'{full} bath, {half} half')
+        if sf: f.append(f'{int(sf):,} sq ft')
+        name = f'<a href="#home-{homes[addr]}">{escape(addr)}</a>' if addr in homes else escape(addr)
+        note = f'Listed by {by}, Howard Hanna' if by else ROLE[role]
+        tags = 'sold' if st == 'Sold' else 'now'
+        tags += ''.join({'S': ' s', 'B': ' b'}[c] for c in role)
+        groups.setdefault(d[-1] if date else 'Available and pending', []).append(
+            f'<li data-t="{tags}"><span class="ld-d">{when}</span><span class="ld-a"><b class="serif">{name}</b><span>{town}</span></span>'
+            f'<span class="ld-f">{", ".join(f)}</span><span class="ld-r">{note}</span>'
+            f'<span class="ld-p"><b>${int(price):,}{" a month" if st == "For rent" else ""}</b><span class="{DOT[st]}"><i></i>{st}</span></span></li>')
+    n = lambda t: sum(t in re.search('data-t="([^"]*)', x)[1].split() for g in groups.values() for x in g)
+    fb = ''.join(f'<button type="button" data-f="{k}" aria-pressed="{"true" if k == "" else "false"}">{lab}<i>{c}</i></button>' for k, lab, c in
+                 (('', 'All', len(rows)), ('now', 'Current', n('now')), ('sold', 'Sold', n('sold')), ('s', 'For sellers', n('s')), ('b', 'For buyers', n('b'))))
+    return ('<section id="all" class="ledger" aria-labelledby="all-h"><div class="head"><div><p class="lab rv">Every listing</p>'
+            '<h2 id="all-h" class="serif rv">Current and sold.</h2></div>'
+            f'<div class="ld-fs" role="group" aria-label="Show">{fb}</div></div>'
+            + ''.join(f'<div class="ld-g"><h3 class="lab">{g}</h3><ul>{"".join(x)}</ul></div>' for g, x in groups.items())
+            + '<p class="ld-src">Closed sales since January 2025 and current listings, from Howard Hanna and Zillow as of December 27, 2026. Prices and status can change.</p></section>')
+
 def build():
     src = (ROOT / 'index.html').read_text(encoding='utf8')
     body = src[src.index('<body>'):]
@@ -63,6 +95,8 @@ def build():
 
     for path, (secs, title, desc) in PAGES.items():
         main = ''.join(by_id(body, x) for x in secs)
+        if path == 'properties':
+            main = re.sub(r'<p class="p-all">.*?</p>', '', main) + ledger(src)
         if path == 'experiences':
             # sign-up goes first here, then the three experiences, then what each one covers
             join = by_id(main, 'join')
