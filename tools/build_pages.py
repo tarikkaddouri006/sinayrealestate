@@ -15,15 +15,15 @@ PAGES = {
         'First time home buyers, upgrading, downsizing and lake front property in Skaneateles and Central New York with Nick Sinay, Howard Hanna.'),
     'new-construction': (['build', 'details'], 'New Construction | Nick Sinay, Central New York',
         'New construction with Nick Sinay and Mark Antony Homes: Woodridge Heights on Onondaga Hill and Village Meadow in Skaneateles, NY.'),
-    'experiences': (['experiences'], 'Experiences | Nick Sinay Real Estate',
-        'See inside the walls of a new home, explore Skaneateles and Owasco Lakes, and browse the material library from Nick Sinay.'),
+    'experiences': (['experiences'], 'The Sinay Way | Homes, Lakes and Materials with Nick Sinay',
+        'Nick Sinay\'s weekly Substack: inside the walls of a home, around Skaneateles and Owasco Lakes, and through the material library.'),
     'about': (['about'], 'About Nick Sinay | Howard Hanna, Skaneateles',
         'Born and raised in Marcellus, drafted by the Toronto Blue Jays, licensed since 2018. Meet Nick Sinay, Howard Hanna agent in Skaneateles, NY.'),
     'properties': (['properties'], 'Properties | Homes Listed and Sold by Nick Sinay',
         'Homes listed and sold by Nick Sinay across Syracuse, Marcellus, Camillus, Liverpool, Baldwinsville, Clay and Fayetteville, New York.'),
     'areas': (['life', 'areas'], 'Areas | Nick Sinay, Central New York Real Estate',
         'Central New York, town by town, with Nick Sinay: Skaneateles, Marcellus, Syracuse, Camillus and the towns around the lakes.'),
-    'the-sinay-way': (['way'], 'The Sinay Way | Nick Sinay Real Estate',
+    'the-sinay-way': (['way'], 'Subscribe to The Sinay Way | Nick Sinay Real Estate',
         'A weekly perspective from Nick Sinay on remarkable homes, local culture and property knowledge. Subscribe to The Sinay Way.'),
     'contact': (['contact'], 'Contact Nick Sinay | 315.436.3496',
         'Call, text or email Nick Sinay, licensed real estate agent with Howard Hanna, 28 E. Genesee St, Skaneateles, NY. 315.436.3496.'),
@@ -63,6 +63,11 @@ def build():
 
     for path, (secs, title, desc) in PAGES.items():
         main = ''.join(by_id(body, x) for x in secs)
+        if path == 'experiences':
+            # sign-up goes first here, then the three experiences, then what each one covers
+            join = by_id(main, 'join')
+            main = main.replace(join, '').replace('<div class="ex-row">', join + '<div class="ex-row">', 1)
+            main += (ROOT / 'tools/experiences.html').read_text(encoding='utf8').strip()
         # collect the pop-ups these sections open, and any those open in turn
         pops, queue = {}, [main]
         while queue:
