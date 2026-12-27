@@ -1,5 +1,7 @@
 # Site is the repo root: index.html, privacy.html, images/, fonts/, js/.
+# base overrides the old "Sinay Real Estate V10" folder set in the Netlify dashboard.
 [build]
+  base = "/"
   publish = "."
 
 # Old versions are kept in the repo for reference but never served.
