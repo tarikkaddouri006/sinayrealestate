@@ -787,3 +787,15 @@ textarea{font:inherit;color:inherit}
 .pg main{flex:1 0 auto;width:100%;min-width:0}
 .pg .nav .l.on::after{transform:none}
 .pg h1{font-weight:inherit}
+
+/* Clients ring: four cards circling one another. Without JS, or with reduced motion, the plain row above stays */
+.cl-row.ring{--w:min(400px,74vw);position:relative;display:block;height:var(--rh,760px);padding:0;overflow:hidden;scroll-snap-type:none;touch-action:pan-y;cursor:grab}
+.cl-row.ring.drag{cursor:grabbing;user-select:none}
+.ring .cl{scroll-snap-align:none;position:absolute;top:0;left:50%;width:var(--w);margin-left:calc(var(--w)/-2);transform-origin:50% 34%;will-change:transform}
+.ring .cl-ph::after{content:"";position:absolute;inset:0;background:var(--paper);opacity:var(--veil,0);pointer-events:none}
+.ring .cl-b{flex:none;opacity:var(--txt,1)}
+.ring .cl-b .ul{margin-top:0}
+.ring .cl:not(.front){cursor:pointer}
+.ring .cl:not(.front) .cl-b{pointer-events:none}
+.ring-stop{display:block;margin:22px auto 0;padding:10px 14px;border:0;background:none;color:var(--grey);cursor:pointer}
+.ring-stop:hover{color:var(--ink)}
