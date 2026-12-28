@@ -1,0 +1,17 @@
+# The Material Library. id | category | name | source photo | center x | center y | width of the crop (share of the photo) | place | link | what to check
+brick-fireplace|stone|Brick fireplace|d-seasons-10|.52|.52|.60|4767 Four Seasons Dr, Liverpool|#home-seasons|Look at the mortar before the brick. Loose or sandy joints mean it needs repointing.
+brick-chimney|stone|Painted brick|d-bryant-22|.72|.46|.50|308 Bryant Ave, Syracuse|#home-bryant|Paint hides a lot. Peeling or bubbling usually means moisture behind it.
+whitewashed-brick|stone|Whitewashed brick|d-cleveland-30|.27|.60|.52|114 Cleveland Blvd, Fayetteville|#home-cleveland|Ask what the insert burns and when the flue was last cleaned.
+paver-walk|stone|Paver walkway|d-scenic-01|.44|.80|.42|5746 Scenic Dr, Camillus|#home-scenic|Pavers should sit level and slope away from the house, so water does too.
+staircase|wood|Staircase|d-lancaster-03|.33|.32|.42|1061 Lancaster Ave, Syracuse|#home-lancaster|Lean on the rail. Original stairs this solid are expensive to rebuild.
+pocket-door|wood|Pocket doors|d-lancaster-06|.20|.50|.44|1061 Lancaster Ave, Syracuse|#home-lancaster|Slide them all the way. If they stick, the track or the wall has moved.
+wood-ceiling|wood|Wood ceiling|d-maple-09|.38|.20|.40|2518 E Maple Ter, Marcellus|#home-maple|Check around the skylight first. Dark rings in the boards are old leaks.
+butcher-block|wood|Wood counter|d-orchard-28|.66|.56|.50|314 S Orchard Rd, Syracuse|#home-orchard|It can be sanded and oiled back to new. Look for black marks around the sink.
+stone-counter|counter|Stone counter|d-fenimore-53|.60|.60|.52|8195 Fenimore Ct, Liverpool|#home-fenimore|Find the seams and run a finger across. You shouldn't feel a step.
+island|counter|Kitchen island|w-13|.52|.62|.56|Woodridge Heights, Onondaga Hill|#home-woodridge|Open every drawer. Soft-close slides and solid boxes tell you how the rest was built.
+backsplash|counter|Tile backsplash|w-11|.40|.55|.50|Woodridge Heights, Onondaga Hill|#home-woodridge|Grout lines should run straight and meet cleanly at the outlets.
+painted-cabinets|counter|Painted cabinets|d-orchard-30|.36|.62|.50|314 S Orchard Rd, Syracuse|#home-orchard|Look at the edges near the handles. That is where a quick paint job chips first.
+black-fixtures|metal|Black fixtures|d-bunker-35|.34|.66|.52|5340 Bunker Hill Way, Syracuse|#home-bunker|Check the caulk line where the counter meets the wall. Gaps let water in.
+brass-tap|metal|Brass tap|f-12|.34|.50|.40|Free Fall Lane, Onondaga Hill|#build|Turn it on and look underneath while it runs.
+range-hood|metal|Wood-clad hood|d-glover-07|.72|.28|.44|2393 Glover Rd, Marcellus|#home-glover|Ask where it vents. Outside is what you want.
+glass-door|metal|Glass-paned door|d-first-10|.55|.52|.44|2 1st St, Marcellus|#home-first|Old glass has a slight wave. New panes in one spot usually mean a repair.
