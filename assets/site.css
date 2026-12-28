@@ -914,3 +914,4 @@ textarea{font:inherit;color:inherit}
 .cl-q{margin:7px 0 10px}
 }
 @media (max-width:520px){.cl-ph{aspect-ratio:4/3}.cl-k span:first-child{display:none}}
+@media (max-width:860px){.hr-say{white-space:normal}}
