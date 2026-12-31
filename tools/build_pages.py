@@ -21,7 +21,7 @@ PAGES = {
         'Born and raised in Marcellus, drafted by the Toronto Blue Jays, licensed since 2018. Meet Nick Sinay, Howard Hanna agent in Skaneateles, NY.'),
     'properties': (['properties'], 'Properties | Homes Listed and Sold by Nick Sinay',
         'Every current listing and closed sale since 2025 from Nick Sinay, Howard Hanna, across Skaneateles, Syracuse, Marcellus, Camillus and Central New York.'),
-    'areas': (['life', 'areas'], 'Areas | Nick Sinay, Central New York Real Estate',
+    'areas': (['areas', 'life'], 'Areas | Nick Sinay, Central New York Real Estate',
         'Central New York, town by town, with Nick Sinay: Skaneateles, Marcellus, Syracuse, Camillus and the towns around the lakes.'),
     'the-sinay-way': (['way'], 'Subscribe to The Sinay Way | Nick Sinay Real Estate',
         'A weekly perspective from Nick Sinay on remarkable homes, local culture and property knowledge. Subscribe to The Sinay Way.'),
@@ -98,9 +98,10 @@ def build():
     photos = {m[1]: re.search(r'\bsrc="([^"]+)"', m[0])[1]
               for m in re.finditer(r'<img\b[^>]*\bid="ph-([^"]+)"[^>]*>', src) if re.search(r'\bsrc="', m[0])}
     head = src[:src.index('<body>')]
+    areas = (ROOT / 'tools/areas.html').read_text(encoding='utf8').strip()  # its own page only, not on the home page
 
     for path, (secs, title, desc) in PAGES.items():
-        main = ''.join(by_id(body, x) for x in secs)
+        main = ''.join(by_id(body, x) or by_id(areas, x) for x in secs)
         if path == 'properties':
             main = re.sub(r'<p class="p-all">.*?</p>', '', main) + ledger(src)
         if path == 'experiences':
