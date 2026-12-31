@@ -982,3 +982,18 @@ textarea{font:inherit;color:inherit}
 .in-l .in-w{position:relative;z-index:1;display:inline-block;padding:8px 0;color:rgba(247,247,244,.6);text-decoration:underline;text-decoration-color:rgba(247,247,244,.3);text-underline-offset:5px}
 @media (max-width:860px){.in-two{flex-wrap:wrap;gap:0;padding:14px 0 6px}.in-two .in-go{padding:0;flex-basis:100%}.in-two .in-go svg{top:18px;margin:0}.in-l .in-w{padding:6px 0 8px}}
 .bd-web{color:inherit;text-decoration:underline;text-decoration-color:rgba(10,10,10,.3);text-underline-offset:5px}.bd-web:hover{color:var(--ink)}
+
+/* Howard Hanna beside the Sinay mark. Their green and gold needs a light header. */
+:root{--nh:92px}
+html{scroll-padding-top:var(--nh)}
+.nav,.nav.solid{height:var(--nh);background:var(--paper);color:var(--ink);-webkit-backdrop-filter:none;backdrop-filter:none;gap:22px}
+.menu-open .nav{background:transparent}
+.hero,.pg main{padding-top:var(--nh)}
+.db{scroll-margin-top:var(--nh)}
+.nav .brand svg,.nav.solid .brand svg{height:32px}
+.hh{position:relative;display:block;flex:none;padding-left:22px}
+.hh::before{content:"";position:absolute;left:0;top:50%;height:52px;margin-top:-26px;border-left:1px solid rgba(10,10,10,.24)}
+.nav .hh img{position:static;display:block;height:68px;width:auto;object-fit:contain}
+@media (max-width:1100px) and (min-width:861px){.nav,.nav.solid{gap:18px}.hh{padding-left:18px}.nav .links{gap:18px}.nav .l{font-size:13px}.nav .brand svg,.nav.solid .brand svg{height:26px}}
+@media (max-width:860px){:root{--nh:76px}.nav,.nav.solid{gap:16px}.nav .brand svg,.nav.solid .brand svg{height:28px}.hh{padding-left:16px}.hh::before{height:42px;margin-top:-21px}.nav .hh img{height:56px}}
+.nav .tel{margin-left:8px}
