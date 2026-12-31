@@ -952,3 +952,9 @@ textarea{font:inherit;color:inherit}
 .hr-ph picture{display:contents}
 .hr-v{object-position:50% 50%;transition-duration:.5s}
 .hr-ai{position:absolute;left:var(--pad);bottom:22px;z-index:2;font-size:9.5px;color:rgba(247,247,244,.85);text-shadow:0 0 8px rgba(10,10,10,.7)}
+
+/* five client cards */
+.cl-row{grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,26px)}
+.cl-k{gap:12px}
+@media (max-width:1100px) and (min-width:861px){.cl-row{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:40px}.cl{grid-column:span 2}.cl:nth-child(n+4){grid-column:span 3}.cl:nth-child(n+4) .cl-ph{aspect-ratio:4/3}}
+@media (max-width:860px){.cl-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.cl-k{gap:8px}.cl:nth-child(5){grid-column:1/-1}.cl:nth-child(5) .cl-ph{aspect-ratio:16/9}}
