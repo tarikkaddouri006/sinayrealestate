@@ -12,7 +12,7 @@ SITE = 'https://www.sinayrealestate.com'
 # path: (sections, title, description)
 PAGES = {
     'clients': (['clients'], 'Clients | Nick Sinay, Skaneateles Real Estate Agent',
-        'First time home buyers, upgrading, downsizing and lake front property in Skaneateles and Central New York with Nick Sinay, Howard Hanna.'),
+        'First time home buyers, upgrading, downsizing, lake front property, condos and townhomes in Skaneateles and Central New York with Nick Sinay, Howard Hanna.'),
     'new-construction': (['build', 'details'], 'New Construction | Nick Sinay, Central New York',
         'New construction with Nick Sinay and Mark Antony Homes: Woodridge Heights on Onondaga Hill and Village Meadow in Skaneateles, NY.'),
     'experiences': (['experiences'], 'The Sinay Way | Homes, Lakes and Materials with Nick Sinay',
