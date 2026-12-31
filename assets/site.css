@@ -960,6 +960,19 @@ textarea{font:inherit;color:inherit}
 @media (max-width:860px){.cl-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 14px}.cl-k{gap:8px}.cl:nth-child(5){grid-column:1/-1}.cl:nth-child(5) .cl-ph{aspect-ratio:16/9}}
 
 /* Nick introduction, between the homes and Mark Antony */
-.intro{display:grid;gap:clamp(28px,3vw,48px);padding:clamp(72px,9vw,150px) var(--pad);background:var(--ink);color:var(--paper)}
-.intro h2{margin:0;max-width:none;font-size:clamp(32px,5.2vw,92px);line-height:1.06;text-wrap:pretty}
-.intro p{margin:0;max-width:56ch;font-size:clamp(20px,1.9vw,30px);line-height:1.3;color:rgba(247,247,244,.68);text-wrap:pretty}
+.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--ink);color:var(--paper)}
+.in-me{min-height:100%}
+.in-me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.in-t{display:flex;flex-direction:column;gap:clamp(30px,3.2vw,56px);padding:clamp(56px,6vw,104px) var(--pad) clamp(48px,5vw,88px) clamp(32px,4.6vw,88px)}
+.intro h2{margin:0;font-size:clamp(42px,6.1vw,112px);line-height:.98;letter-spacing:-.034em;max-width:9.8em;text-wrap:balance}
+.in-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(18px,2vw,36px);align-items:end}
+.in-row figure{aspect-ratio:16/9}
+.in-row p{margin:0;font-size:clamp(17px,1.4vw,22px);line-height:1.45;max-width:26ch;color:rgba(247,247,244,.8)}
+.in-l{list-style:none;margin:0;padding:0;border-top:1px solid rgba(247,247,244,.24)}
+.in-l li{border-bottom:1px solid rgba(247,247,244,.24)}
+.in-l a{display:flex;align-items:center;gap:18px;padding:clamp(14px,1.35vw,22px) 0;color:inherit;text-decoration:none;transition:color .3s}
+.in-l .serif{font-size:clamp(24px,2.3vw,38px);line-height:1.1}
+.in-l .lab{color:rgba(247,247,244,.6)}
+.in-l svg{width:20px;height:20px;margin-left:auto;flex:none;transition:transform .4s var(--out)}
+.in-l a:hover{color:var(--orange)}.in-l a:hover svg{transform:translateX(6px)}
+@media (max-width:860px){.intro{grid-template-columns:1fr}.in-me{min-height:0;aspect-ratio:1/1}.in-t{padding:36px var(--pad) 44px;gap:28px}.intro h2{font-size:clamp(42px,12.6vw,72px)}.in-row{align-items:center}.in-row p{font-size:16px}.in-l a{flex-wrap:wrap;gap:4px 14px}.in-l a:has(.lab) .lab{order:3;flex-basis:100%}}
