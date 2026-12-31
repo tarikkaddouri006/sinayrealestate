@@ -948,6 +948,11 @@ textarea{font:inherit;color:inherit}
 .lb-doc .serif{line-height:1.25}
 @media (max-width:860px){.lb-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lb-ph{width:100%}}
 
+/* four-shot hero */
+.hr-ph picture{display:contents}
+.hr-v{object-position:50% 50%;transition-duration:.5s}
+.hr-ai{position:absolute;left:var(--pad);bottom:22px;z-index:2;font-size:9.5px;color:rgba(247,247,244,.85);text-shadow:0 0 8px rgba(10,10,10,.7)}
+
 /* drone story */
 .story{background:var(--ink);color:var(--paper)}
 .st-f{position:relative;height:80svh;overflow:hidden;margin:0}
