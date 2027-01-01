@@ -1,6 +1,6 @@
 # Every listing on the Properties page. One per line:
 # status | date (M/D/YYYY, or M/YYYY) | address | town | beds | baths (full.partial) | sq ft | price | role (S seller, B buyer, SB both) | listed by (if not Nick)
-# Source: Howard Hanna, checked Dec 27, 2026. Last two "12/2026" rows: Zillow.
+# Source: Howard Hanna, checked Jan 1, 2027. 230 W Buffalo and 57 State: Nick's sales list and the MLS. Lot 1A, 2516 Mystical, 93 Talarico: Zillow. 5648 W Lake: syracuse.com county sales. Last two "12/2026" rows: Zillow.
 Listed||30 Liberty Street|Mexico|4|2.2|2912|499900|S|
 Listed||1061 Lancaster Ave|Syracuse|7|3.0|4130|434900|S|
 Listed||2A Free Fall Lane|Onondaga|2|2.0|1700|559900|S|
@@ -10,14 +10,15 @@ Listed||3 Village Meadow Lane|Skaneateles||||299900||Molly Elliott
 Listed||4 Village Meadow Lane|Skaneateles||||299900||Molly Elliott
 Listed||5 Village Meadow Lane|Skaneateles||||299900||Molly Elliott
 For rent||36 E Genesee Street|Skaneateles|1|1.0|500|2800|S|
-Pending||Lot 1A Free Fall Lane|Onondaga|3|2.1|2300|779000|S|
 Pending||Lot 1B Free Fall Lane|Onondaga|3|2.1|2400|755000|S|
 Pending||2B Free Fall Lane|Onondaga|2|2.0|1700|559900|S|
 Pending||337 Gordon Pkwy|Syracuse|3|1.1|1526|219900|S|
 Contingent||9 Village Meadow Lane|Skaneateles||||299900||Molly Elliott
+Sold|12/2026|2516 Mystical Way|Camillus|4||2506|636800|SB|
+Sold|12/2026|Lot 1A Free Fall Lane|Onondaga|3|2.1|2300|825000|SB|
 Sold|12/2026|Lot 30 Free Fall Lane|Onondaga||||980000|SB|
 Sold|12/16/2026|3998 W Langerwood Lane|Onondaga|3|2.1|1564|319000|B|
-Sold|12/9/2026|21 Spafford Landing Road|Spafford|3|1.1|1300|879900||
+Sold|12/9/2026|21 Spafford Landing Rd|Spafford|3|1.1|1300|879900|S|
 Sold|12/2026|211 W Jefferson Street, R-307|Syracuse||||615000|S|
 Sold|11/30/2026|146 Greencastle Street|Camillus|2|2.0|1090|315000|B|
 Sold|11/25/2026|4A Free Fall Lane|Onondaga|3|3.0|2021|589000|SB|
@@ -34,6 +35,7 @@ Sold|10/2/2026|314 S Orchard Rd|Syracuse|4|3.0|2149|336000|S|
 Sold|9/28/2026|858 Fyler Road|Sullivan|4|2.0|1742|310000|B|
 Sold|9/25/2026|107 Carlton Avenue|Geddes|3|1.1|1500|266100|B|
 Sold|9/23/2026|313 Forsythe St|Camillus|3|1.0|1440|340000|S|
+Sold|9/18/2026|93 Talarico Road|Horseheads|4|3.1|3510|515000|B|
 Sold|9/16/2026|5340 Bunker Hill Way|Syracuse|3|2.1|2079|353500|S|
 Sold|9/14/2026|28A Free Fall Lane|Onondaga|3|3.0|2150|525000|SB|
 Sold|8/27/2026|5746 Scenic Dr|Camillus|4|2.1|2700|442500|S|
@@ -73,10 +75,11 @@ Sold|12/2/2025|415 Whittier Avenue|Syracuse|3|1.1|1364|220000|SB|
 Sold|12/1/2025|4761 Amerman Road|Niles||||399900|S|
 Sold|11/25/2025|204 Willis Avenue|Syracuse|3|2.0|1197|242000|SB|
 Sold|11/20/2025|135 Peridot Drive|Camillus|4|2.1|2377|501000|S|
-Sold|11/19/2025|2509 Otisco Valley Road|Otisco|3|1.0|1408|585000||
+Sold|11/19/2025|2509 Otisco Valley Rd|Otisco|3|1.0|1408|585000|S|
 Sold|11/13/2025|1 Dave Hull Road|Spafford||||65000|S|
 Sold|10/20/2025|2330 Thornton Grove S|Skaneateles|2|1.0|1134|1800000|B|
 Sold|10/14/2025|133-38 Walton Street|Syracuse|2|2.0|1850|376000|S|
+Sold|10/3/2025|57 State Street|Skaneateles|4|2.1|2734|1195000||
 Sold|10/1/2025|3 Elson Lane|Skaneateles|4|4.1|4122|1370000|B|
 Sold|10/1/2025|211 W Jefferson Street, 407|Syracuse|2|2.0|1945|610000|S|
 Sold|9/30/2025|11713 Rays Bay Road|Henderson|2|1.0|600|320000|B|
@@ -98,14 +101,18 @@ Sold|6/30/2025|4661 Antoinette Drive|Marcellus|4|2.0|1593|322500|S|
 Sold|6/13/2025|19 Tyringham Road|Irondequoit|3|2.1|2320|480000|S|
 Sold|6/11/2025|4652 Cranapple Drive|Marcellus|4|2.2|2606|350000|B|
 Sold|5/22/2025|114 Left Field Course|Manlius|4|3.0|2600|691000||
+Sold|5/21/2025|5648 W Lake Road|Fleming|2|2.0|2022|725000||
 Sold|5/21/2025|4059 Franklin Street Road|Sennett|4|2.0|2503|395000||
 Sold|5/21/2025|100 Charmouth Drive|Syracuse|3|1.1|1164|72007|B|
 Sold|5/14/2025|408 Avery Avenue|Syracuse|3|1.0|1232|210000|SB|
 Sold|5/12/2025|501 Skyview|Camillus|4|2.1|1850|300000|S|
+Sold|5/9/2025|1533 State Route 326|Springport|3|1.0|1618|164900||
+Sold|5/9/2025|230 W Buffalo St|Warsaw|5|4.1|7600|750000|B|
 Sold|5/12/2025|209 Ludden Parkway|Geddes|4|1.1|1848|300000|S|
 Sold|4/28/2025|112 Charlotte Street|Syracuse|4|2.0|2000|252000|S|
 Sold|4/7/2025|16 Paul Street|Marcellus|3|2.0|1663|340000|S|
 Sold|3/31/2025|3871 Mandy Rue|Sennett|3|2.1|1773|614000|B|
+Sold|2/19/2025|40 Chase Street|Auburn|3|2.1|1912|220000||
 Sold|2/13/2025|4691 Antoinette Drive|Marcellus|4|2.1|1845|340000|B|
 Sold|2/10/2025|2 Ross Street Extension|Sennett|4|1.1|1924|267500||
 Sold|2/7/2025|115 Fairfield Avenue|Syracuse|4|2.0|2110|120000|B|

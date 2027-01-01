@@ -84,7 +84,7 @@ def ledger(src):
             '<input class="db-q" type="search" placeholder="Search address or town" aria-label="Search address or town"></div>'
             f'<div class="db-box" tabindex="0" role="region" aria-label="Listings, scrollable"><table><thead><tr>{th}</tr></thead><tbody>{"".join(out)}</tbody></table>'
             '<p class="db-none" hidden>No homes match that search.</p></div>'
-            f'<div class="db-ft"><span class="db-n" role="status">{len(rows)} homes</span><span>Closed sales since January 2025 and current listings, from Howard Hanna and Zillow as of December 27, 2026.</span></div></section>')
+            f'<div class="db-ft"><span class="db-n" role="status">{len(rows)} homes</span><span>Closed sales since January 2025 and current listings, from Howard Hanna, Zillow and Nick\u2019s sales records as of January 1, 2027.</span></div></section>')
 
 def build():
     src = (ROOT / 'index.html').read_text(encoding='utf8')

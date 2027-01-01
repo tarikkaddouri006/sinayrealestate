@@ -998,3 +998,5 @@ html{scroll-padding-top:var(--nh)}
 @media (max-width:860px){:root{--nh:76px}.nav,.nav.solid{gap:16px}.nav .brand svg,.nav.solid .brand svg{height:28px}.hh{padding-left:16px}.hh::before{height:42px;margin-top:-21px}.nav .hh img{height:56px}}
 .nav .tel{margin-left:8px}
 @media (max-width:900px) and (min-width:861px){.nav .links{gap:13px}}
+.lk-all{margin:14px 0 2px}
+@media (max-width:862px) and (min-width:861px){.nav .links{gap:9px}}
